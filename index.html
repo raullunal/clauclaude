@@ -1,0 +1,303 @@
+import React, { useState, useEffect } from 'react';
+import { Menu, X, Check, Mail, Phone, MessageCircle, ChevronRight } from 'lucide-react';
+
+export default function LandingPage() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const clients = [
+    'educ.ar', 'Sedronar', 'Hospital Bonaparte', 'FINNEGANS', 
+    'Sanatorio Mater Dei', 'ASAEDE', 'Fundartox'
+  ];
+
+  const services = [
+    {
+      title: 'Consultoría y Diagnóstico Estratégico',
+      description: 'Alineación de la formación digital con tus KPIs de negocio. Detección de necesidades de talento y optimización de recursos.'
+    },
+    {
+      title: 'Gestión Integral de Proyectos E-learning',
+      description: 'Desde el diseño instruccional hasta la implementación técnica. Liderazgo de equipos multidisciplinarios.'
+    },
+    {
+      title: 'Microaprendizaje (Microlearning)',
+      description: 'Diseño de píldoras de aprendizaje de alto impacto. Contenidos breves, autogestionados y ágiles.'
+    },
+    {
+      title: 'Formación de Formadores',
+      description: 'Capacito a tu equipo interno para que puedan gestionar y facilitar sus propios programas de formación.'
+    }
+  ];
+
+  const metrics = [
+    { number: '+300.000', label: 'Destinatarios alcanzados' },
+    { number: '+80%', label: 'Tasa de finalización en cursos pagos' },
+    { number: '+2.000', label: 'Usuarios corporativos gestionados' },
+    { number: '+50', label: 'Píldoras de microaprendizaje implementadas' }
+  ];
+
+  const scrollToContact = () => {
+    document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-900">
+      {/* Navigation */}
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-slate-900/95 backdrop-blur-sm shadow-lg shadow-black/20' : 'bg-transparent'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            <div className="text-xl font-bold text-white">
+              Claudia Aguirre
+            </div>
+            
+            <div className="hidden md:flex space-x-8">
+              <a href="#servicios" className="text-slate-300 hover:text-amber-400 transition">Servicios</a>
+              <a href="#resultados" className="text-slate-300 hover:text-amber-400 transition">Resultados</a>
+              <a href="#sobre-mi" className="text-slate-300 hover:text-amber-400 transition">Sobre Mí</a>
+              <a href="#contacto" className="text-slate-300 hover:text-amber-400 transition">Contacto</a>
+            </div>
+
+            <button 
+              className="md:hidden text-white"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
+
+          {isMenuOpen && (
+            <div className="md:hidden bg-slate-800 pb-4 rounded-lg mt-2">
+              <a href="#servicios" className="block py-2 px-4 text-slate-300 hover:text-amber-400">Servicios</a>
+              <a href="#resultados" className="block py-2 px-4 text-slate-300 hover:text-amber-400">Resultados</a>
+              <a href="#sobre-mi" className="block py-2 px-4 text-slate-300 hover:text-amber-400">Sobre Mí</a>
+              <a href="#contacto" className="block py-2 px-4 text-slate-300 hover:text-amber-400">Contacto</a>
+            </div>
+          )}
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 px-4 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-900/20 via-transparent to-transparent"></div>
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <p className="text-sm font-semibold text-amber-400 mb-4 uppercase tracking-wide">
+                Especialista en E-learning y Gestión de Proyectos
+              </p>
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                Transforma el Talento de tu Organización con Estrategias de Formación Virtual que Sí Generan Resultados
+              </h1>
+              <p className="text-lg text-slate-300 mb-8">
+                Optimiza la capacitación, reduce costos y escala el aprendizaje de tu equipo. Más de 20 años diseñando experiencias educativas digitales para empresas e instituciones líderes.
+              </p>
+              <button 
+                onClick={scrollToContact}
+                className="bg-amber-500 text-slate-900 px-8 py-4 rounded-lg font-semibold hover:bg-amber-400 transition shadow-lg shadow-amber-500/20 hover:shadow-xl hover:shadow-amber-500/30 inline-flex items-center group"
+              >
+                Solicitar Diagnóstico Gratuito
+                <ChevronRight className="ml-2 group-hover:translate-x-1 transition" />
+              </button>
+            </div>
+            <div className="flex justify-center">
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-amber-500/30 to-transparent rounded-2xl blur-2xl"></div>
+                <img 
+                  src="https://i.imgur.com/8QZ9XyK.jpeg" 
+                  alt="Claudia Aguirre" 
+                  className="rounded-2xl shadow-2xl shadow-black/50 max-w-md w-full object-cover relative z-10 border border-slate-700"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof */}
+      <section className="py-12 bg-slate-800 border-y border-slate-700">
+        <div className="max-w-7xl mx-auto px-4">
+          <p className="text-center text-slate-400 mb-8 font-medium">
+            Han confiado en mi gestión estratégica:
+          </p>
+          <div className="flex flex-wrap justify-center items-center gap-8">
+            {clients.map((client, idx) => (
+              <div key={idx} className="text-slate-500 font-semibold text-lg px-4 hover:text-amber-400 transition">
+                {client}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Problem/Solution */}
+      <section className="py-20 px-4 bg-slate-900">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 text-center">
+            ¿Tu empresa invierte en capacitación pero no ve el retorno?
+          </h2>
+          <p className="text-lg text-slate-300 mb-10 text-center max-w-3xl mx-auto">
+            En un entorno laboral en constante cambio, los cursos estáticos ya no funcionan. Necesitas herramientas ágiles.
+          </p>
+          
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-4 bg-slate-800/50 p-8 rounded-xl border border-slate-700">
+              <div className="flex items-start gap-3">
+                <X className="text-red-400 mt-1 flex-shrink-0" />
+                <p className="text-slate-300">Capacitaciones aburridas con baja tasa de finalización</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <X className="text-red-400 mt-1 flex-shrink-0" />
+                <p className="text-slate-300">Falta de alineación con los objetivos del negocio</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <X className="text-red-400 mt-1 flex-shrink-0" />
+                <p className="text-slate-300">Dificultad para medir el impacto real</p>
+              </div>
+            </div>
+            
+            <div className="bg-gradient-to-br from-amber-600 to-amber-700 text-slate-900 p-8 rounded-xl shadow-xl shadow-amber-900/30 border border-amber-500/50">
+              <h3 className="text-2xl font-bold mb-4">La Solución</h3>
+              <p className="text-slate-900/90">
+                Diseño ecosistemas de aprendizaje a medida que garantizan la adaptabilidad empresarial y el desarrollo efectivo del talento.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="servicios" className="py-20 px-4 bg-slate-800">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 text-center">
+            Servicios Especializados
+          </h2>
+          <p className="text-slate-400 text-center mb-12 max-w-2xl mx-auto">
+            Soluciones integrales de e-learning diseñadas para impulsar el crecimiento de tu organización
+          </p>
+          
+          <div className="grid md:grid-cols-2 gap-8">
+            {services.map((service, idx) => (
+              <div key={idx} className="bg-slate-900 p-8 rounded-xl hover:shadow-lg hover:shadow-amber-900/20 transition border border-slate-700 hover:border-amber-600/50">
+                <div className="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center mb-4 border border-amber-500/20">
+                  <Check className="text-amber-400" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
+                <p className="text-slate-400">{service.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Results */}
+      <section id="resultados" className="py-20 px-4 bg-gradient-to-br from-amber-600 to-amber-700 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-amber-500/30 via-transparent to-transparent"></div>
+        <div className="max-w-7xl mx-auto relative z-10">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center text-slate-900">
+            No solo diseño cursos, genero impacto medible
+          </h2>
+          <p className="text-slate-900/80 text-center mb-12 max-w-2xl mx-auto">
+            Resultados comprobados con empresas e instituciones líderes
+          </p>
+          
+          <div className="grid md:grid-cols-4 gap-8">
+            {metrics.map((metric, idx) => (
+              <div key={idx} className="text-center bg-slate-900/20 backdrop-blur-sm p-6 rounded-xl border border-amber-500/30">
+                <div className="text-4xl md:text-5xl font-bold mb-2 text-white">{metric.number}</div>
+                <div className="text-slate-900/90">{metric.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="sobre-mi" className="py-20 px-4 bg-slate-900">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-500/20 to-transparent rounded-2xl blur-2xl"></div>
+              <img 
+                src="https://i.imgur.com/8QZ9XyK.jpeg" 
+                alt="Claudia Aguirre" 
+                className="rounded-2xl shadow-xl shadow-black/50 relative z-10 border border-slate-700"
+              />
+            </div>
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                Hola, soy Claudia Aguirre
+              </h2>
+              <p className="text-lg text-slate-300 mb-6">
+                Soy una profesional calificada con un enfoque único: combino la lógica de procesos con la psicología humana.
+              </p>
+              <h3 className="text-xl font-bold text-white mb-4">Mis Credenciales:</h3>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-3">
+                  <Check className="text-amber-400 mt-1 flex-shrink-0" />
+                  <span className="text-slate-300">Lic. en Investigación Operativa & Analista de Sistemas (UCA) - Mente Estratégica y Tecnológica</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="text-amber-400 mt-1 flex-shrink-0" />
+                  <span className="text-slate-300">Operadora en Psicología Social - Foco en las personas y equipos</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Check className="text-amber-400 mt-1 flex-shrink-0" />
+                  <span className="text-slate-300">Posgrado en Diseño de Proyectos E-learning (UNSAM)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contacto" className="py-20 px-4 bg-slate-800">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            ¿Listo para potenciar el talento de tu equipo?
+          </h2>
+          <p className="text-lg text-slate-300 mb-12">
+            Si buscas optimizar la formación en tu empresa con soluciones digitales personalizadas, hablemos hoy.
+          </p>
+          
+          <div className="bg-slate-900 p-8 rounded-xl shadow-lg border border-slate-700 mb-8">
+            <h3 className="text-xl font-bold text-white mb-6">Contáctame directamente:</h3>
+            <div className="space-y-4">
+              <a href="mailto:clau.ale.aguirre@gmail.com" className="flex items-center justify-center gap-3 text-slate-300 hover:text-amber-400 transition">
+                <Mail className="text-amber-400" />
+                <span>clau.ale.aguirre@gmail.com</span>
+              </a>
+              <a href="https://wa.me/5491164932075" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 text-slate-300 hover:text-amber-400 transition">
+                <MessageCircle className="text-amber-400" />
+                <span>+54 9 11 6493-2075</span>
+              </a>
+            </div>
+          </div>
+
+          <button 
+            onClick={() => window.open('https://wa.me/5491164932075', '_blank')}
+            className="bg-amber-500 text-slate-900 px-8 py-4 rounded-lg font-semibold hover:bg-amber-400 transition shadow-lg shadow-amber-500/20 hover:shadow-xl hover:shadow-amber-500/30 inline-flex items-center group"
+          >
+            Agendar Llamada Estratégica
+            <ChevronRight className="ml-2 group-hover:translate-x-1 transition" />
+          </button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-950 text-slate-400 py-8 px-4 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto text-center">
+          <p>© 2024 Claudia Aguirre - Especialista en E-learning</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
